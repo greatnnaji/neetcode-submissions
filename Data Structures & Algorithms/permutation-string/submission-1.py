@@ -1,23 +1,27 @@
-from collections import Counter 
+from collections import Counter
 class Solution:
     def checkInclusion(self, s1: str, s2: str) -> bool:
-        
         if len(s1) > len(s2):
             return False
 
-        countS1 = Counter(s1)
-        
-        for l in range(len(s2)):
-            if s2[l] in countS1:
-                r = l + len(s1) - 1
-                temp_str = ""
-                while r < len(s2) and l <= r:
-                    temp_str += s2[l]
-                    l += 1
-                tempCount = Counter(temp_str)
+        s1Count = [0] * 26
+        s2Count = [0] * 26
 
-                if countS1 == tempCount:
-                    return True
+        for i in range(len(s1)):
+            s1Count[ord(s1[i]) - ord('a')]+= 1
+            s2Count[ord(s2[i]) - ord('a')]+= 1
         
+        if s1Count == s2Count: return True
+
+        l = 0
+        for r in range(len(s1), len(s2)):
+            s2Count[ord(s2[r]) - ord('a')]+= 1
+            s2Count[ord(s2[l]) - ord('a')]-= 1
+            l += 1
+
+            if s1Count == s2Count:
+                return True
+
         return False
-                
+        
+
